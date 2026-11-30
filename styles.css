@@ -69,16 +69,44 @@ gap:var(--space);
 padding:1.25rem; 
 background:var(--paper); 
 border:1px solid #ccc; 
-border-radius:.5rem; 
+border-radius:var(--radius)
 }
 .action { 
 display:inline-block; 
-padding:.75rem 1rem; /* TODO: default action surface. */ 
+padding:.75rem 1rem; 
+text-decoration:none;
+position: relative;
+color: var(--ink);
+border-radius: 999px;
+background-color: var(--accent);
+background-image: linear-gradient(var(--accent), var(--accent-dark));
+box-shadow: 5px 5px 5px rgb(0 0 0 / 70%);
+transition: transform 225ms ease-out, filter 225ms ease-out;
 }
-.action::after { /* TODO: decorative pseudo-element with empty content. */ 
+.action::after {  
+content:"";
+display: block;
+height: 2px;
+transform: scaleX(0);
+transform-origin:center;
+transition: transform 300ms ease-out;
+background:var(--ink)
+}
+
+.action:hover,.action:focus-visible {
+transform: scale(1.1);
+filter: brightness(1.5);
+box-shadow: 0 5px 15px rgb(0 0 0 / 50%);
 
 }
-/* TODO: action hover, focus-visible, and active states with explicit transitions. */
+.action:hover::after,.action:focus-visible::after{
+  transform:scaleX(1);
+}
+.action:active {
+  transform: scale(.8);
+  box-shadow: inset 0 4px 4px rgb(0 0 0/ 20%);
+}
+
 .choices { 
 margin:0; 
 padding:0; 
@@ -88,7 +116,8 @@ border:0;
 .choice { 
 display:grid; 
 grid-template-columns:auto 1fr; 
-gap:.75rem; align-items:start; 
+gap:.75rem; 
+align-items:start; 
 margin-block:.75rem; 
 }
 
@@ -102,7 +131,9 @@ display:grid;
 gap:.1rem; 
 padding:.75rem; 
 border:.15rem solid #777; 
-border-radius:.4rem; 
+border-radius:var(--radius); 
+cursor: pointer;
+
 }
 .choice-title { 
 font-weight:700; 
@@ -110,21 +141,54 @@ font-weight:700;
 .choice-help { 
 color:#444; 
 }
-/* TODO: visible input focus and persistent selected state that is not color-only. */
+.choice input:focus-visible + label{
+  outline: 4px solid var(--focus);
+}
+.choice input:checked + label {
+  background:var(--surface);
+  box-shadow: inset 0 0 0 .4rem var(--ink);
+  animation:pop 225ms ease-out 1;
+}
+.choice input:disabled + label {
+  border-style:dotted;
+  cursor:not-allowed;
+}
+@keyframes pop{
+  from { transform: scale(.85);}
+  to { transform: scale(1);}
+}
+/
 summary { 
 cursor:pointer; 
 font-weight:700; 
 }
+summary:hover {
+  text-decoration:line-through;
+}
 .confirmation { 
 margin-top:.75rem; 
 padding:1rem; 
+background:var(--surface);
+}
+
+footer { 
+padding-block:2rem; 
 }
 /* TODO: apply at least three purposeful effects across the study. */
 /* TODO: create and trigger one short, finite keyframe animation. */
 /* TODO: add a tested reduced-motion strategy that preserves all feedback. */
-footer { 
-padding-block:2rem; 
+@media (prefers-reduced-motion: reduce) {
+  .action:hover, .action:focus-visible, .action:active {
+    transform: none;
+  }
+  .action::after {
+    transition: none;
+  }
 }
+  .choice input:checked + label {
+    animation:none;
+  }
+
 @media (min-width:48rem) {
 
 .specimen-grid { grid-template-columns:repeat(2,1fr); }
