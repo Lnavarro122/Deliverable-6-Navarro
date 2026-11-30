@@ -47,7 +47,6 @@ width:min(100% - 2rem,var(--max));
 margin-inline:auto; 
 }
 .study-header { 
-padding-block:2rem 2rem; 
 padding: 1rem;
 margin-block: 1rem;
 background: var(--brand);
@@ -103,7 +102,7 @@ box-shadow: 0 5px 15px rgb(0 0 0 / 50%);
   transform:scaleX(1);
 }
 .action:active {
-  transform: scale(.8);
+  transform: scale(.92);
   box-shadow: inset 0 4px 4px rgb(0 0 0/ 20%);
 }
 
@@ -154,16 +153,16 @@ color:#444;
   cursor:not-allowed;
 }
 @keyframes pop{
-  from { transform: scale(.85);}
+  from { transform: scale(.92);}
   to { transform: scale(1);}
 }
-/
+
 summary { 
 cursor:pointer; 
 font-weight:700; 
 }
 summary:hover {
-  text-decoration:line-through;
+  text-decoration:underline;
 }
 .confirmation { 
 margin-top:.75rem; 
@@ -174,9 +173,6 @@ background:var(--surface);
 footer { 
 padding-block:2rem; 
 }
-/* TODO: apply at least three purposeful effects across the study. */
-/* TODO: create and trigger one short, finite keyframe animation. */
-/* TODO: add a tested reduced-motion strategy that preserves all feedback. */
 @media (prefers-reduced-motion: reduce) {
   .action:hover, .action:focus-visible, .action:active {
     transform: none;
@@ -184,11 +180,11 @@ padding-block:2rem;
   .action::after {
     transition: none;
   }
-}
+
   .choice input:checked + label {
     animation:none;
   }
-
+}
 @media (min-width:48rem) {
 
 .specimen-grid { grid-template-columns:repeat(2,1fr); }
