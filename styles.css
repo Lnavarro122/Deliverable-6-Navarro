@@ -10,14 +10,23 @@
 --max:70rem; 
 --space:1rem;
 --radius: .5rem;
---target: 2.5rem;
 }
 * { box-sizing:border-box; }
 body { 
 margin:0;
+line-height: 1.2;
 color:var(--ink);
 background:var(--surface);
-font:1rem/1.5 Arial,sans-serif;
+font-family: system-ui, Arial, sans-serif;
+ }
+ h1, h2{
+  font-family:'Times New Roman', Times, serif;
+ }
+ :focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 4px;
+
+
  }
 .skip-link {
 position:absolute;
@@ -32,15 +41,21 @@ color:var(--ink);
 top:.5rem;
 }
 
+
 .study-header, .specimen-grid, footer { 
 width:min(100% - 2rem,var(--max)); 
 margin-inline:auto; 
 }
 .study-header { 
-padding-block:2rem 1rem; 
+padding-block:2rem 2rem; 
+padding: 1rem;
+margin-block: 1rem;
+background: var(--brand);
+border-bottom: .5rem solid var(--accent);
+border-radius: var(--radius);
 }
 .eyebrow, .specimen-number { 
-color:var(--brand); 
+color:var(--ink); 
 font-weight:700; 
 text-transform:uppercase; 
 letter-spacing:.05em; 
