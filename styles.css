@@ -40,7 +40,9 @@ color:var(--ink);
 .skip-link:focus { 
 top:.5rem;
 }
-
+.details {
+  border-radius: var(--radius);
+}
 
 .study-header, .specimen-grid, footer { 
 width:min(100% - 2rem,var(--max)); 

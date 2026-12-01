@@ -30,7 +30,7 @@
     </head>
     <body>
         <h1>Microinteraction Study Notes</h1>
-        <p><strong>Student:</strong> [Name] &nbsp; <strong>Study context:</strong> [Context]</p>
+        <p><strong>Student:</strong> Luis Navarro &nbsp; <strong>Study context:</strong> From deliverable 5, Lake City Trails site. Tired of driving to a trail just to find out it's closed? Well glad you made it today because were making lives easier by walking you through our personal trail guide before you plan your trip.</p>
         <h2>1. Purpose and semantic baseline</h2>
         <table>
             <tr>
@@ -41,21 +41,21 @@
             </tr>
             <tr>
                 <td>Action</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
+                <td>Guests can easily plan a trip to one of our trails with our trail selection. Clicking "Todays trail statuses" will lead guests to the trail statuses. The button gets %5 larger and brightens up to show the guest that it is clickable. </td>
+                <td>aria-labelledby="action-heading" is used for the screen reader so they can attach a label to the section. This connects to all three of the specimen headings.<a href="#trail-select"> is used here so guests can click a button that navigates them to Disclosure and Confirmation. </td>
+                <td>Today's trail statuses is underlined and when clicked it brings me to specimen 3.</td>
             </tr>
             <tr>
                 <td>Selection/status</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
+                <td>Guests can select one trail at a time and will be able to see their picked option. Closed trails can't be selected, so please choose a different option.</td>
+                <td>fieldset is used as a class for the choices listed.  Legend is used so for the "Select you trail" because a title or question is needed for the choices. Radio is used so guests can select one at a time and these come with small circles next to the box so selecting can be easier. Label is attached to the radio and is what is what the guest will interact with because it is clickable. Disabled is used to show guests that Birch Hollow Trail is closed and disabled takes away the option to interact with it. </td>
+                <td>I am able to pick one at a time still. There is no box that outlines each choice. All choices share the same thin outline box. Birch Hollow Trail is still disabled.</td>
             </tr>
             <tr>
                 <td>Disclosure/confirmation</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
+                <td>Guests are easily able to see the status of all the trails before they plan a trip.</td>
+                <td>Details is used to create the disclosure widget so guests can "Check today's trail status". Summary is what the guest reads as they open and close the widget. Summary works as a child of details.</td>
+                <td>When I click on "Check today's trail status" I still am able to see the "5 out of 6 trails" message. There is no indication that this line opens up because there is no underline, box or pointer.</td>
             </tr>            
         </table>
         <h2>2. State map</h2>
@@ -68,21 +68,21 @@
             </tr>
             <tr>
                 <td>Default</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
+                <td>Action, Selection and Status, Disclosure and Confirmation</td>
+                <td>1: A circular button with a orange gradient color. Sitting towards the left side of the screen containing a box shadow. 2: The Trail choices are bordered individually in a rectangle box with rounded edges. 3. Check today's trail status is boxed by a grey border with and arrow at the start of the sentence.</td>
+                <td>There is gradient colors, box shadows, border-radius that makes the boxes a little more round, arrows signaling where the viewer should click, and circles to the left of the trail choices.</td>
             </tr>
             <tr>
                 <td>Hover</td>
-                <td>[Response]</td>                    
-                <td>[Response]</td>
-                <td>[Response]</td>
+                <td>Action, Selection and Status, Disclosure and Confirmation</td>                    
+                <td>The action button scales up 8%, gets a brighter orange hue when you hover and a loading underline bar effect moves left to right under the words. Trail choices gets a thick dark border and underlined text decoration. The text in Specimen 3 also gets underlined.</td>
+                <td>The action button gets larger, the loading bar shows and shadow remains. Underlines are still shown for both Specimen 2 and 3.</td>
             </tr>
             <tr>
                 <td>Focus-visible</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
+                <td>Action, Selection and Status, Disclosure and Confirmation</td>
+                <td>Action and selection specimen get a thick outline around when I pressed tab around the screen. Trail choices also get a border around a selected option so it shows double bordered. Disclosure trail status didn't have a thick border.</td>
+                <td></td>
             </tr>
             <tr>
                 <td>Active</td>
