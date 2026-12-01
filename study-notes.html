@@ -75,13 +75,13 @@
             <tr>
                 <td>Hover</td>
                 <td>Action, Selection and Status, Disclosure and Confirmation</td>                    
-                <td>The action button scales up 8%, gets a brighter orange hue when you hover and a loading underline bar effect moves left to right under the words. Trail choices gets a thick dark border and underlined text decoration. The text in Specimen 3 also gets underlined.</td>
+                <td>The action button scales up 8%, gets a brighter orange hue when you hover and a loading underline bar effect moves from the center outwards under the words. Trail choices gets a thick dark border and underlined text decoration. The text in Specimen 3 also gets underlined.</td>
                 <td>The action button gets larger, the loading bar shows and shadow remains. Underlines are still shown for both Specimen 2 and 3.</td>
             </tr>
             <tr>
                 <td>Focus-visible</td>
                 <td>Action, Selection and Status, Disclosure and Confirmation</td>
-                <td>Action and selection specimen get a thick outline around when I pressed tab around the screen. Trail choices also get a border around a selected option so it shows double bordered. Disclosure trail status didn't have a thick border.</td>
+                <td>Action and selection specimen get a thick outline around when I pressed tab around the screen. Trail choices also get a border around a selected option so it shows double bordered.</td>
                 <td>Borders that outline all three specimens shows the viewer where the focus is, not color.</td>
             </tr>
             <tr>
@@ -122,30 +122,32 @@
                 </td>
             </tr>
             <tr>
-                <td>Effect 1: background-image: linear-gradient(to right, var(--brand), rgb(170, 224, 249));</td>
+                <td>Effect 1: gradient, background-image: linear-gradient(to right, var(--brand), rgb(170, 224, 249));</td>
                 <td>[Response]</td>
-                <td>[Response]</td>
-                <td>[URL]</td>
+                <td>When I tested tested the fall back the blue color(var(--brand)) fell back. Contrast reads at a 5.1:1</td>
+                <td>https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient</td>
             </tr>
             <tr>
-                <td>Effect 2</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
-                <td>[URL]</td>
+                <td>Effect 2: box shadows, .action, .action:hover, .action:active, .choice input:checked + label</td>
+                <td>Box shadows adds a realistic value to the box as they can have shadows on the outside or inset makes it inside. In my code when I scale down or scale up the shadow fallows as well which means the shadow follows the pattern of getting smaller or bigger.</td>
+                <td>When tested the shadow just goes away as there is not a replacement.</td>
+                <td>https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Advanced_styling_effects
+                </td>
             </tr>
             <tr>
-                <td>Effect 3</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
-                <td>[URL]</td>
+                <td>Effect 3: filter, .action:hover, .action:focus-visible{filter:brightness(1.25)}</td>
+                <td>Filter adds a visual effect and in my code I used it for brightness to get 25% brighter.</td>
+                <td>If fails in action specimen it will fall back on on growing scale, loading bar and shadow  </td>
+                <td>https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/brightness.  https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter</td>
             </tr>
         </table>
         <h2>4. Motion and CSS explanation</h2>
-        <p><strong>Transition 1:</strong> [Selector, trigger, explicit properties, duration/easing, and purpose]</p>
-        <p><strong>Transition 2:</strong> [Selector, trigger, explicit properties, duration/easing, and purpose]</p>
-        <p><strong>Keyframe animation:</strong> [Name, waypoints, trigger, iteration count, and purpose]</p>
-        <p><strong>Why these properties:</strong> [Connect choices to layout/paint/composition.]</p>
-        <p><strong>Reduced-motion alternative:</strong> [What is removed/replaced and how feedback remains.]</p>
+        <p><strong>Transition 1:</strong> .action, when guest hovers or clicks on button. transition: transform 225ms ease-out, filter 225ms ease-out. This is a clean transition that isn't too flashy with it's minimal, but strong affect. Found on MDN, and I wanted the a better overall experience for the guest.</p>
+
+        <p><strong>Transition 2:</strong> .action::after, This is my loading bar. It's triggered when you hover over it or press tab. transition:transform:scaleX(0), transform-origin:center, transition:transform 300ms ease-out. The purpose is of the bar is that it grows from the center filling up the width of the button working like a loading button.</p>
+        <p><strong>Keyframe animation:</strong> @keyframes pop, pop is used for transform:scale(.92) scaling to (1). When you select a trail the "pop" animation will play with 225ms ease-out. The purpose of this is supposed to be a smooth design that plays when a choice is selected.</p>
+        <p><strong>Why these properties:</strong> After almost picking opacity options I felt myself drawn towards the transform options trying to play with options that I included and some that I didn't. MDN's examples helped me a lot in how I displayed my layouts. </p>
+        <p><strong>Reduced-motion alternative:</strong> prefers-reduced-motion works is when someone has turned on their reduce motion option. Adding (prefers-reduced-motion: reduce) makes it so that your animations are not displayed, but I found that the shadows, outlines and still designs remain.</p>
         <h2>5. Test record</h2>
         <table>
             <tr>
@@ -155,41 +157,41 @@
             </tr>
             <tr>
                 <td>Keyboard and focus</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
+                <td>I used the keyboard with tab and space and saw the dark outline around the page that it jumped too.</td>
+                <td>Passed</td>
             </tr>
             <tr>
                 <td>Pointer and no hover-only information</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
+                <td>I observed that when I pressed the action button to see "Today's trail statuses" it there was a shadow on the inside of the  button and it shrunk then grew. Each trail choice had a 4px outline around it except for Birch Hollow Trail because it was a disabled option that had a dotted line around and the pointer was unavailable when hovered upon. For confirmation, there is a triangle guiding the guest on where to click and when clicked, the status of 5 out of 6 trail message appears.</td>
+                <td>Passed</td>
             </tr>
             <tr>
                 <td>Reduced motion</td>
-                <td>[Response]</td>                    
-                <td>[Response]</td>
+                <td>I tested this in DevTools by turning on the Emulate CSS prefers-reduced-motion: reduce." I observed that the action button didn't grown but still saw the brightness and the trail choice had no pop only outline.</td>                    
+                <td>Passed</td>
             </tr>
             <tr>
                 <td>Narrow width and 200% zoom</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
+                <td>This was one of the screenshots I took in live server. In narrow screen I saw no stacking, the button still grew and pop still worked for the trail choices. Clicking on the action button still brought me to Specimen 3, Disclosure and Confirmation. </td>
+                <td>Passed</td>
             </tr>
             <tr>
                 <td>Effects/CSS unavailable</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
+                <td>I turned off the gradient effect, shadow and filter and I used the WebAIM tracker to track my contrast</td>
+                <td>Passed because they were above: 4.5</td>
             </tr>
             <tr>
                 <td>Performance recording</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
+                <td>I went into VScode and did a performance test with Live Server. When recorded I clicked through my animations as normal and observed my INP at 72 which is a fast response. The animations were running as planned and the cls score came back at a 0 and a good cls score is under 0.1. </td>
+                <td>Passed</td>
             </tr>
         </table>
-        <p><strong>Screenshot filenames and what each proves:</strong> [Response]</p>
-        <p><strong>Repair and retest summary:</strong> [Response]</p>
+        <p><strong>Screenshot filenames and what each proves:</strong> </p>
+        <p><strong>Repair and retest summary:</strong>  At first Keyframe pop didn't play because I had an extra } that I found out in validator. This caused a lot of confusion at first and decisions to use other animations. Another thing about my animation is that I was set on having bigger effects from .85 but landed on .92 for pop and 1.5 to 1.25 for brightness. My fieldset class="choices" was missing a >. Another thing was that I went back and forth between a lot of animations from MDN and found one on Youtube that I have linked that I liked and was able to repair the button in action 1 that way. </p>
         <h2>6. AI disclosure</h2>
-        <p><strong>Tool and purpose, or none:</strong> [Response]</p>
-        <p><strong>Prompt/task:</strong> [Response]</p>
-        <p><strong>Accepted, changed, or rejected output:</strong> [Response]</p>
-        <p><strong>How I verified it with sources and tests:</strong> [Response]</p>
+        <p><strong>Tool and purpose, or none:</strong> None</p>
+        <p><strong>Prompt/task:</strong></p>
+        <p><strong>Accepted, changed, or rejected output:</strong></p>
+        <p><strong>How I verified it with sources and tests:</strong></p>
     </body>
 </html>
