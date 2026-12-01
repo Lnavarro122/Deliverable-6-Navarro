@@ -42,7 +42,7 @@
             <tr>
                 <td>Action</td>
                 <td>Guests can easily plan a trip to one of our trails with our trail selection. Clicking "Todays trail statuses" will lead guests to the trail statuses. The button gets %5 larger and brightens up to show the guest that it is clickable. </td>
-                <td>aria-labelledby="action-heading" is used for the screen reader so they can attach a label to the section. This connects to all three of the specimen headings.<a href="#trail-select"> is used here so guests can click a button that navigates them to Disclosure and Confirmation. </td>
+                <td>aria-labelledby="action-heading" is used for the screen reader so they can attach a label to the section. This connects to all three of the specimen headings.< a href="#trail-select" > is used here so guests can click a button that navigates them to Disclosure and Confirmation. </td>
                 <td>Today's trail statuses is underlined and when clicked it brings me to specimen 3.</td>
             </tr>
             <tr>
@@ -82,25 +82,25 @@
                 <td>Focus-visible</td>
                 <td>Action, Selection and Status, Disclosure and Confirmation</td>
                 <td>Action and selection specimen get a thick outline around when I pressed tab around the screen. Trail choices also get a border around a selected option so it shows double bordered. Disclosure trail status didn't have a thick border.</td>
-                <td></td>
+                <td>Borders that outline all three specimens shows the viewer where the focus is, not color.</td>
             </tr>
             <tr>
                 <td>Active</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
+                <td>Action</td>
+                <td>Scale drops from 108% to 95%, box shadow goes away, hover loading bar is full under the words. Inset shadow is shown at the top of the button.</td>
+                <td>Without color the sizes still scale down to 95% when clicked, the inset shadow is still shown and the loading bar is still shown.</td>
             </tr>
             <tr>
                 <td>Selected/checked</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
+                <td>Selection and Status</td>
+                <td>pop animation is shown for the guest when clicked. This animation is an ease out one that scales from .92 back to 1. When selected a --surface color background is shown in the box. </td>
+                <td>Still able to see the thick border shapes and the filled out circle to the left of the box.</td>
             </tr>
             <tr>
                 <td>Open and status/result</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
+                <td>Disclosure and Confirmation</td>
+                <td>After viewing the trail status a bordered box with a var(--radius) is show with rounded edges. The "5 of 6 trails open.." message appears. The arrow is facing down towards the words.</td>
+                <td>The arrow is still shown an without color guests can still see trail status.</td>
             </tr>
         </table>
         <h2>3. Effects inventory</h2>
@@ -112,13 +112,17 @@
                 <th>MDN source</th>
             </tr>
             <tr>
-                <td>Pseudo-element</td>
-                <td>[Response]</td>
-                <td>[Response]</td>
-                <td>[URL]</td>
+                <td>Pseudo-element .action::after with content: ""</td>
+                <td>The purpose of ::after is to add decoration to the element and to add further indication for the guest that they selected that element.</td>
+                <td>If content "" isn't there then this will fail and fallback on the other features that would still play such as growing and brightening. </td>
+                <td>https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::after  
+                    https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Pseudo_classes_and_elements
+                    Other reference, Youtube: https://www.youtube.com/watch?v=aswRKAjjWuE
+
+                </td>
             </tr>
             <tr>
-                <td>Effect 1</td>
+                <td>Effect 1: background-image: linear-gradient(to right, var(--brand), rgb(170, 224, 249));</td>
                 <td>[Response]</td>
                 <td>[Response]</td>
                 <td>[URL]</td>
